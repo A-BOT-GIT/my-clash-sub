@@ -110,6 +110,45 @@ COUNTRY_HINTS = {
 }
 
 
+COUNTRY_ZH_NAMES = {
+    "HK": "香港",
+    "TW": "台湾",
+    "JP": "日本",
+    "SG": "新加坡",
+    "KR": "韩国",
+    "US": "美国",
+    "GB": "英国",
+    "DE": "德国",
+    "FR": "法国",
+    "NL": "荷兰",
+    "CA": "加拿大",
+    "AU": "澳大利亚",
+    "IN": "印度",
+    "TR": "土耳其",
+    "RU": "俄罗斯",
+    "CH": "瑞士",
+    "SE": "瑞典",
+    "NO": "挪威",
+    "FI": "芬兰",
+    "IT": "意大利",
+    "ES": "西班牙",
+    "PL": "波兰",
+    "BR": "巴西",
+    "MX": "墨西哥",
+    "VN": "越南",
+    "TH": "泰国",
+    "MY": "马来西亚",
+    "ID": "印度尼西亚",
+    "PH": "菲律宾",
+    "AE": "阿联酋",
+    "UN": "未知",
+}
+
+
+def country_to_zh(code: str) -> str:
+    return COUNTRY_ZH_NAMES.get((code or "").strip().upper(), (code or "未知").strip().upper())
+
+
 def country_to_flag(code: str) -> str:
     code = (code or "").strip().upper()
     if len(code) != 2 or not code.isalpha():
@@ -588,7 +627,7 @@ def discover_github_sources(max_repos: int = 16, days_back: int = 14) -> list[st
                 timeout=15,
             )
             if resp.status_code != 200:
-                print(f"[Discovery] GitHub search HTTP {resp.status_code} for '{query}'")
+                print(f"[自动寻源] GitHub 搜索返回 HTTP {resp.status_code}，关键词: '{query}'")
                 continue
             items = resp.json().get("items", [])
             for repo in items:
@@ -602,11 +641,11 @@ def discover_github_sources(max_repos: int = 16, days_back: int = 14) -> list[st
                 if len(seen_repos) >= max_repos:
                     break
         except Exception as exc:
-            print(f"[Discovery] Search error for '{query}': {exc}")
+            print(f"[自动寻源] 搜索出错 '{query}': {exc}")
 
     # Deduplicate preserving order
     unique_urls = list(dict.fromkeys(urls))
-    print(f"[Discovery] Found {len(unique_urls)} candidate URLs from {len(seen_repos)} recently updated GitHub repos.")
+    print(f"[自动寻源] 从 {len(seen_repos)} 个近期活跃 GitHub 仓库发现 {len(unique_urls)} 个候选订阅链接")
     return unique_urls
 
 
@@ -707,7 +746,7 @@ def collect_all_proxies(urls: list[str], max_candidates: int) -> list[dict[str, 
     seen_fp: set[tuple[Any, ...]] = set()
     extra_sub_urls: list[str] = []
 
-    print(f"[Fetch] Downloading {len(urls)} source URLs...")
+    print(f"[拉取订阅] 正在并发下载 {len(urls)} 个订阅源...")
     with ThreadPoolExecutor(max_workers=16) as pool:
         futures = [pool.submit(fetch_url_content, u) for u in urls]
         for fut in as_completed(futures):
@@ -753,9 +792,9 @@ def collect_all_proxies(urls: list[str], max_candidates: int) -> list[dict[str, 
                 balanced.append(by_proto[t][idx])
     all_proxies = balanced
 
-    print(f"[Fetch] Collected {len(all_proxies)} unique candidate proxies.")
+    print(f"[解析去重] 共收集到 {len(all_proxies)} 个去重候选节点")
     if len(all_proxies) > max_candidates:
-        print(f"[Fetch] Capping candidates to {max_candidates} to stay within time budget.")
+        print(f"[解析去重] 按协议均衡截取前 {max_candidates} 个节点参与测速")
         all_proxies = all_proxies[:max_candidates]
     return all_proxies
 
@@ -812,7 +851,7 @@ def filter_valid_with_mihomo(mihomo_bin: str, proxies: list[dict[str, Any]], tmp
     for i in range(0, len(proxies), batch_size):
         batch = proxies[i:i + batch_size]
         valid.extend(check_chunk(batch))
-    print(f"[Validate] {len(valid)}/{len(proxies)} proxies passed strict Mihomo config validation.")
+    print(f"[内核校验] {len(valid)}/{len(proxies)} 个节点通过 Mihomo 严格格式校验")
     return valid
 
 
@@ -943,11 +982,11 @@ def run_mihomo_benchmark(
         )
         try:
             if not wait_for_mihomo_api(api_base):
-                print("[Mihomo] Failed to start Mihomo controller API.")
+                print("[内核错误] Mihomo 控制接口启动失败。")
                 return [], stats
 
             # Stage 1: Real HTTP delay check via Google generate_204
-            print(f"[Stage 1] Testing HTTP delay on {len(valid_proxies)} validated nodes...")
+            print(f"[阶段 1/2] 正在对 {len(valid_proxies)} 个节点并发测真 HTTPS 延迟...")
             delay_map: dict[str, int] = {}
             test_url = "https://www.gstatic.com/generate_204"
             with ThreadPoolExecutor(max_workers=35) as pool:
@@ -962,7 +1001,7 @@ def run_mihomo_benchmark(
                         delay_map[name] = d
 
             stats["alive"] = len(delay_map)
-            print(f"[Stage 1] {len(delay_map)} nodes responded within {max_delay_ms}ms.")
+            print(f"[阶段 1/2] 共 {len(delay_map)} 个节点在 {max_delay_ms}ms 内真连通")
             if not delay_map:
                 return [], stats
 
@@ -972,7 +1011,7 @@ def run_mihomo_benchmark(
 
             # Stage 2: Real download speed test + exit GeoIP on top lowest-latency nodes
             to_speedtest = alive_sorted[:speedtest_candidates]
-            print(f"[Stage 2] Running download speed test on top {len(to_speedtest)} lowest-latency nodes...")
+            print(f"[阶段 2/2] 正在对延迟最低的前 {len(to_speedtest)} 个节点进行真实下载测速...")
 
             tested_results: list[dict[str, Any]] = []
             fast_count = 0
@@ -1000,16 +1039,16 @@ def run_mihomo_benchmark(
                     })
                     if speed_mbps >= 2.0:
                         fast_count += 1
-                    print(f"  [PASS] {internal_name}: {speed_mbps:.2f} MB/s | {delay_ms} ms | {country}")
+                    print(f"  [通过] {country_to_zh(country)} | {speed_mbps:.2f} MB/s | {delay_ms} ms")
                     if fast_count >= target_fast_nodes:
-                        print(f"[Stage 2] Reached target of {target_fast_nodes} high-speed nodes; stopping early.")
+                        print(f"[阶段 2/2] 已凑齐 {target_fast_nodes} 个高速节点，提前结束测速。")
                         break
 
             stats["speed_passed"] = len(tested_results)
 
             # Fallback if speed test endpoints were temporarily blocked/throttled
             if len(tested_results) < 5:
-                print("[Stage 2] Fewer than 5 nodes passed speed threshold; supplementing with lowest-delay alive nodes.")
+                print("[阶段 2/2] 达标测速节点不足 5 个，用延迟最低的存活节点补充。")
                 existing_names = {r["proxy"]["name"] for r in tested_results}
                 for internal_name, delay_ms in alive_sorted[:20]:
                     if internal_name in existing_names:
@@ -1045,13 +1084,14 @@ def build_clash_verge_config(ranked_nodes: list[dict[str, Any]], max_output: int
         country_counters[cc] = country_counters.get(cc, 0) + 1
         idx = country_counters[cc]
         flag = country_to_flag(cc)
+        zh_name = country_to_zh(cc)
         delay = entry["delay"]
         speed = entry["speed"]
 
         if speed > 0:
-            nice_name = f"{flag} {cc} {idx:02d} | {speed:.1f}MB/s | {delay}ms"
+            nice_name = f"{flag} {zh_name} {idx:02d} | {speed:.1f}MB/s | {delay}ms"
         else:
-            nice_name = f"{flag} {cc} {idx:02d} | {delay}ms"
+            nice_name = f"{flag} {zh_name} {idx:02d} | {delay}ms"
 
         proxy = copy.deepcopy(entry["proxy"])
         proxy["name"] = nice_name
@@ -1059,7 +1099,7 @@ def build_clash_verge_config(ranked_nodes: list[dict[str, Any]], max_output: int
         summary_rows.append({
             "name": nice_name,
             "type": proxy.get("type", ""),
-            "country": cc,
+            "country": zh_name,
             "speed": speed,
             "delay": delay,
         })
@@ -1230,12 +1270,12 @@ def main() -> int:
     urls = list(dict.fromkeys(urls))
 
     if not urls:
-        print("[Error] No subscription sources available.")
+        print("[错误] 未找到任何可用的订阅源。")
         return 1
 
     candidates = collect_all_proxies(urls, max_candidates=args.max_candidates)
     if not candidates:
-        print("[Error] No proxies could be parsed from sources.")
+        print("[错误] 未能从订阅源中解析出任何节点。")
         return 1
 
     ranked, stats = run_mihomo_benchmark(
@@ -1254,7 +1294,7 @@ def main() -> int:
     status_path.parent.mkdir(parents=True, exist_ok=True)
 
     if not ranked:
-        print("[Warning] No usable nodes found in this run; keeping previous output if present.")
+        print("[警告] 本次未筛选出可用节点，保留原有订阅文件。")
         return 1
 
     clash_cfg, summary_rows = build_clash_verge_config(ranked, max_output=args.max_output)
@@ -1263,7 +1303,7 @@ def main() -> int:
         encoding="utf-8",
     )
     write_status_report(status_path, stats, summary_rows, source_count=len(urls))
-    print(f"[Done] Wrote {len(summary_rows)} verified nodes to {out_path}")
+    print(f"[完成] 已将 {len(summary_rows)} 个实测可用节点写入 {out_path}")
     return 0
 
 
