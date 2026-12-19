@@ -31,123 +31,9 @@ dns:
     geoip: true
     geoip-code: CN
 proxies:
-- type: vless
-  name: 🇺🇸 美国 01 | 40.4MB/s | 9ms
-  server: 173.232.186.16
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  sni: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- type: ss
-  name: 🇺🇸 美国 02 | 24.5MB/s | 3ms
-  server: 172.111.38.151
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
-- type: ss
-  name: 🇺🇸 美国 03 | 23.1MB/s | 3ms
-  server: 172.111.38.206
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
-- type: ss
-  name: 🇺🇸 美国 04 | 18.8MB/s | 4ms
-  server: 172.111.38.129
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
-- type: ss
-  name: 🇺🇸 美国 05 | 15.6MB/s | 4ms
-  server: 172.111.38.211
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
 - type: vmess
-  name: 🇺🇸 美国 06 | 14.3MB/s | 20ms
-  server: 40.27.216.78
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: true
-- type: ss
-  name: 🇨🇦 加拿大 01 | 14.2MB/s | 21ms
-  server: 178.93.212.27
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
-- type: vmess
-  name: 🇨🇦 加拿大 02 | 14.1MB/s | 21ms
-  server: 178.93.212.132
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: true
-- type: ss
-  name: 🇨🇦 加拿大 03 | 13.8MB/s | 22ms
-  server: 178.93.212.216
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
-- type: ss
-  name: 🇺🇸 美国 07 | 13.7MB/s | 4ms
-  server: 172.111.38.48
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
-- type: vmess
-  name: 🇨🇦 加拿大 04 | 13.7MB/s | 22ms
-  server: 178.93.212.159
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
-  skip-cert-verify: true
-- type: vmess
-  name: 🇨🇦 加拿大 05 | 13.7MB/s | 21ms
-  server: 178.93.212.188
+  name: 🇺🇸 美国 01 | 28.7MB/s | 12ms
+  server: 173.232.182.161
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
@@ -158,8 +44,8 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: true
 - type: vmess
-  name: 🇨🇦 加拿大 06 | 13.5MB/s | 21ms
-  server: 178.93.212.168
+  name: 🇺🇸 美国 02 | 24.2MB/s | 10ms
+  server: 173.232.182.96
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
@@ -170,8 +56,8 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: true
 - type: vmess
-  name: 🇨🇦 加拿大 07 | 13.1MB/s | 22ms
-  server: 178.93.212.80
+  name: 🇺🇸 美国 03 | 24.1MB/s | 11ms
+  server: 173.232.182.116
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
@@ -182,8 +68,8 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: true
 - type: vmess
-  name: 🇨🇦 加拿大 08 | 12.9MB/s | 22ms
-  server: 178.93.212.96
+  name: 🇺🇸 美国 04 | 23.3MB/s | 12ms
+  server: 173.232.182.69
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
@@ -194,8 +80,8 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: true
 - type: vmess
-  name: 🇺🇸 美国 08 | 12.9MB/s | 22ms
-  server: 40.27.216.6
+  name: 🇺🇸 美国 05 | 23.1MB/s | 12ms
+  server: 173.232.182.150
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
@@ -205,24 +91,9 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: true
-- type: vless
-  name: 🇺🇸 美国 09 | 12.8MB/s | 3ms
-  server: 172.111.38.129
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  sni: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
 - type: vmess
-  name: 🇨🇦 加拿大 09 | 12.8MB/s | 21ms
-  server: 178.93.212.141
+  name: 🇺🇸 美国 06 | 21.8MB/s | 12ms
+  server: 173.232.182.33
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
@@ -232,19 +103,10 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: true
-- type: ss
-  name: 🇺🇸 美国 10 | 12.6MB/s | 10ms
-  server: 169.197.141.29
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
 - type: vmess
-  name: 🇨🇦 加拿大 10 | 12.4MB/s | 22ms
-  server: 178.93.212.233
-  port: 1270
+  name: 🇺🇸 美国 07 | 19.9MB/s | 10ms
+  server: 173.232.182.51
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
   alterId: 0
@@ -254,9 +116,9 @@ proxies:
   sni: xmfhlpy.com
   skip-cert-verify: true
 - type: vmess
-  name: 🇺🇸 美国 11 | 12.3MB/s | 22ms
-  server: 40.27.216.26
-  port: 1270
+  name: 🇺🇸 美国 08 | 18.9MB/s | 12ms
+  server: 173.232.182.42
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   cipher: auto
   alterId: 0
@@ -265,42 +127,32 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: true
-  client-fingerprint: chrome
-- type: ss
-  name: 🇺🇸 美国 12 | 12.3MB/s | 3ms
-  server: 172.111.38.103
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
-  skip-cert-verify: true
-- type: vless
-  name: 🇺🇸 美国 13 | 11.9MB/s | 22ms
-  server: 40.27.216.16
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
+- type: vmess
+  name: 🇨🇦 加拿大 01 | 7.6MB/s | 42ms
+  server: 178.93.212.42
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
   udp: true
   tls: true
-  servername: cloudflare.com
-  sni: cloudflare.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- type: ss
-  name: 🇺🇸 美国 14 | 11.5MB/s | 20ms
-  server: 67.220.73.211
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  udp: true
-  tls: false
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
   skip-cert-verify: true
 - type: vmess
-  name: 🇨🇦 加拿大 11 | 9.0MB/s | 21ms
+  name: 🇨🇦 加拿大 02 | 7.6MB/s | 43ms
+  server: 178.93.212.150
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: true
+- type: vmess
+  name: 🇨🇦 加拿大 03 | 7.5MB/s | 43ms
   server: 178.93.212.152
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -311,9 +163,66 @@ proxies:
   servername: xmfhlpy.com
   sni: xmfhlpy.com
   skip-cert-verify: true
+- type: vmess
+  name: 🇨🇦 加拿大 04 | 7.4MB/s | 44ms
+  server: 178.93.212.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: true
+- type: vmess
+  name: 🇨🇦 加拿大 05 | 7.2MB/s | 44ms
+  server: 178.93.212.107
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: true
+- type: vmess
+  name: 🇨🇦 加拿大 06 | 7.2MB/s | 44ms
+  server: 178.93.212.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: true
+- type: vmess
+  name: 🇨🇦 加拿大 07 | 6.7MB/s | 45ms
+  server: 178.93.212.159
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  sni: xmfhlpy.com
+  skip-cert-verify: true
+- type: ss
+  name: 🇩🇪 德国 01 | 2.8MB/s | 118ms
+  server: 64.204.147.81
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
 - type: vless
-  name: 🇺🇸 美国 15 | 8.8MB/s | 8ms
-  server: 169.197.141.183
+  name: 🇳🇱 荷兰 01 | 2.8MB/s | 120ms
+  server: 217.217.212.25
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
@@ -326,45 +235,197 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- type: vmess
-  name: 🇨🇦 加拿大 12 | 8.2MB/s | 21ms
-  server: 178.93.212.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
+- type: ss
+  name: 🇩🇪 德国 02 | 2.8MB/s | 118ms
+  server: 64.204.147.207
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
+  tls: false
   skip-cert-verify: true
-- type: vmess
-  name: 🇨🇦 加拿大 13 | 6.9MB/s | 21ms
-  server: 178.93.212.224
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
+- type: ss
+  name: 🇬🇧 英国 01 | 2.8MB/s | 117ms
+  server: 158.173.134.9
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
+  tls: false
   skip-cert-verify: true
-- type: vmess
-  name: 🇨🇦 加拿大 14 | 6.6MB/s | 21ms
-  server: 178.93.212.134
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  cipher: auto
-  alterId: 0
+- type: ss
+  name: 🇩🇪 德国 03 | 2.8MB/s | 118ms
+  server: 64.204.147.234
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-  sni: xmfhlpy.com
+  tls: false
+  skip-cert-verify: true
+- type: ss
+  name: 🇩🇪 德国 04 | 2.8MB/s | 120ms
+  server: 64.204.147.252
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+- type: ss
+  name: 🇩🇪 德国 05 | 2.8MB/s | 124ms
+  server: 82.153.62.63
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+- type: ss
+  name: 🇩🇪 德国 06 | 2.8MB/s | 123ms
+  server: 82.153.62.117
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+- type: ss
+  name: 🇳🇱 荷兰 02 | 2.8MB/s | 120ms
+  server: 217.217.212.9
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+- type: ss
+  name: 🇩🇪 德国 07 | 2.7MB/s | 121ms
+  server: 64.204.147.108
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+- type: ss
+  name: 🇩🇪 德国 08 | 2.7MB/s | 124ms
+  server: 82.153.62.190
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
   skip-cert-verify: true
 - type: vless
-  name: 🇺🇸 美国 16 | 4.7MB/s | 16ms
-  server: 38.91.100.190
+  name: 🇳🇱 荷兰 03 | 2.7MB/s | 119ms
+  server: 217.217.212.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- type: vless
+  name: 🇫🇷 法国 01 | 2.7MB/s | 121ms
+  server: 87.85.245.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- type: ss
+  name: 🇯🇵 日本 01 | 2.6MB/s | 130ms
+  server: 136.176.200.9
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+- type: ss
+  name: 🇯🇵 日本 02 | 2.6MB/s | 130ms
+  server: 136.176.200.18
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: true
+- type: vless
+  name: 🇳🇱 荷兰 04 | 2.5MB/s | 126ms
+  server: 95.155.131.88
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- type: trojan
+  name: 🇯🇵 日本 03 | 2.5MB/s | 126ms
+  server: logical-kodiak.otter826.click
+  port: 443
+  password: UX82473651
+  udp: true
+  tls: true
+  servername: logical-kodiak.otter826.click
+  sni: logical-kodiak.otter826.click
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: 🇯🇵 日本 04 | 2.5MB/s | 126ms
+  server: logical-kodiak.otter826.click
+  port: 443
+  type: trojan
+  password: UX82473651
+  skip-cert-verify: false
+  udp: true
+- type: trojan
+  name: 🇯🇵 日本 05 | 2.3MB/s | 126ms
+  server: 94.177.131.173
+  port: 443
+  password: UX82473651
+  udp: true
+  tls: true
+  servername: logical-kodiak.otter826.click
+  sni: logical-kodiak.otter826.click
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- type: vless
+  name: 🇯🇵 日本 06 | 1.9MB/s | 168ms
+  server: 82.47.148.34
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  flow: xtls-rprx-vision
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  sni: cloudflare.com
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- type: vless
+  name: 🇭🇰 香港 01 | 1.8MB/s | 180ms
+  server: 151.247.44.16
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   flow: xtls-rprx-vision
@@ -383,77 +444,149 @@ proxy-groups:
   proxies:
   - ⚡ 自动选择
   - 🛡️ 故障转移
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇺🇸 美国节点
+  - 🇨🇦 加拿大节点
+  - 🇬🇧 英国节点
+  - 🇩🇪 德国节点
+  - 🇫🇷 法国节点
+  - 🇳🇱 荷兰节点
+  - 🎯 手动切换
   - DIRECT
-  - 🇺🇸 美国 01 | 40.4MB/s | 9ms
-  - 🇺🇸 美国 02 | 24.5MB/s | 3ms
-  - 🇺🇸 美国 03 | 23.1MB/s | 3ms
-  - 🇺🇸 美国 04 | 18.8MB/s | 4ms
-  - 🇺🇸 美国 05 | 15.6MB/s | 4ms
-  - 🇺🇸 美国 06 | 14.3MB/s | 20ms
-  - 🇨🇦 加拿大 01 | 14.2MB/s | 21ms
-  - 🇨🇦 加拿大 02 | 14.1MB/s | 21ms
-  - 🇨🇦 加拿大 03 | 13.8MB/s | 22ms
-  - 🇺🇸 美国 07 | 13.7MB/s | 4ms
-  - 🇨🇦 加拿大 04 | 13.7MB/s | 22ms
-  - 🇨🇦 加拿大 05 | 13.7MB/s | 21ms
-  - 🇨🇦 加拿大 06 | 13.5MB/s | 21ms
-  - 🇨🇦 加拿大 07 | 13.1MB/s | 22ms
-  - 🇨🇦 加拿大 08 | 12.9MB/s | 22ms
-  - 🇺🇸 美国 08 | 12.9MB/s | 22ms
-  - 🇺🇸 美国 09 | 12.8MB/s | 3ms
-  - 🇨🇦 加拿大 09 | 12.8MB/s | 21ms
-  - 🇺🇸 美国 10 | 12.6MB/s | 10ms
-  - 🇨🇦 加拿大 10 | 12.4MB/s | 22ms
-  - 🇺🇸 美国 11 | 12.3MB/s | 22ms
-  - 🇺🇸 美国 12 | 12.3MB/s | 3ms
-  - 🇺🇸 美国 13 | 11.9MB/s | 22ms
-  - 🇺🇸 美国 14 | 11.5MB/s | 20ms
-  - 🇨🇦 加拿大 11 | 9.0MB/s | 21ms
-  - 🇺🇸 美国 15 | 8.8MB/s | 8ms
-  - 🇨🇦 加拿大 12 | 8.2MB/s | 21ms
-  - 🇨🇦 加拿大 13 | 6.9MB/s | 21ms
-  - 🇨🇦 加拿大 14 | 6.6MB/s | 21ms
-  - 🇺🇸 美国 16 | 4.7MB/s | 16ms
 - name: ⚡ 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies: &id001
-  - 🇺🇸 美国 01 | 40.4MB/s | 9ms
-  - 🇺🇸 美国 02 | 24.5MB/s | 3ms
-  - 🇺🇸 美国 03 | 23.1MB/s | 3ms
-  - 🇺🇸 美国 04 | 18.8MB/s | 4ms
-  - 🇺🇸 美国 05 | 15.6MB/s | 4ms
-  - 🇺🇸 美国 06 | 14.3MB/s | 20ms
-  - 🇨🇦 加拿大 01 | 14.2MB/s | 21ms
-  - 🇨🇦 加拿大 02 | 14.1MB/s | 21ms
-  - 🇨🇦 加拿大 03 | 13.8MB/s | 22ms
-  - 🇺🇸 美国 07 | 13.7MB/s | 4ms
-  - 🇨🇦 加拿大 04 | 13.7MB/s | 22ms
-  - 🇨🇦 加拿大 05 | 13.7MB/s | 21ms
-  - 🇨🇦 加拿大 06 | 13.5MB/s | 21ms
-  - 🇨🇦 加拿大 07 | 13.1MB/s | 22ms
-  - 🇨🇦 加拿大 08 | 12.9MB/s | 22ms
-  - 🇺🇸 美国 08 | 12.9MB/s | 22ms
-  - 🇺🇸 美国 09 | 12.8MB/s | 3ms
-  - 🇨🇦 加拿大 09 | 12.8MB/s | 21ms
-  - 🇺🇸 美国 10 | 12.6MB/s | 10ms
-  - 🇨🇦 加拿大 10 | 12.4MB/s | 22ms
-  - 🇺🇸 美国 11 | 12.3MB/s | 22ms
-  - 🇺🇸 美国 12 | 12.3MB/s | 3ms
-  - 🇺🇸 美国 13 | 11.9MB/s | 22ms
-  - 🇺🇸 美国 14 | 11.5MB/s | 20ms
-  - 🇨🇦 加拿大 11 | 9.0MB/s | 21ms
-  - 🇺🇸 美国 15 | 8.8MB/s | 8ms
-  - 🇨🇦 加拿大 12 | 8.2MB/s | 21ms
-  - 🇨🇦 加拿大 13 | 6.9MB/s | 21ms
-  - 🇨🇦 加拿大 14 | 6.6MB/s | 21ms
-  - 🇺🇸 美国 16 | 4.7MB/s | 16ms
+  - 🇺🇸 美国 01 | 28.7MB/s | 12ms
+  - 🇺🇸 美国 02 | 24.2MB/s | 10ms
+  - 🇺🇸 美国 03 | 24.1MB/s | 11ms
+  - 🇺🇸 美国 04 | 23.3MB/s | 12ms
+  - 🇺🇸 美国 05 | 23.1MB/s | 12ms
+  - 🇺🇸 美国 06 | 21.8MB/s | 12ms
+  - 🇺🇸 美国 07 | 19.9MB/s | 10ms
+  - 🇺🇸 美国 08 | 18.9MB/s | 12ms
+  - 🇨🇦 加拿大 01 | 7.6MB/s | 42ms
+  - 🇨🇦 加拿大 02 | 7.6MB/s | 43ms
+  - 🇨🇦 加拿大 03 | 7.5MB/s | 43ms
+  - 🇨🇦 加拿大 04 | 7.4MB/s | 44ms
+  - 🇨🇦 加拿大 05 | 7.2MB/s | 44ms
+  - 🇨🇦 加拿大 06 | 7.2MB/s | 44ms
+  - 🇨🇦 加拿大 07 | 6.7MB/s | 45ms
+  - 🇩🇪 德国 01 | 2.8MB/s | 118ms
+  - 🇳🇱 荷兰 01 | 2.8MB/s | 120ms
+  - 🇩🇪 德国 02 | 2.8MB/s | 118ms
+  - 🇬🇧 英国 01 | 2.8MB/s | 117ms
+  - 🇩🇪 德国 03 | 2.8MB/s | 118ms
+  - 🇩🇪 德国 04 | 2.8MB/s | 120ms
+  - 🇩🇪 德国 05 | 2.8MB/s | 124ms
+  - 🇩🇪 德国 06 | 2.8MB/s | 123ms
+  - 🇳🇱 荷兰 02 | 2.8MB/s | 120ms
+  - 🇩🇪 德国 07 | 2.7MB/s | 121ms
+  - 🇩🇪 德国 08 | 2.7MB/s | 124ms
+  - 🇳🇱 荷兰 03 | 2.7MB/s | 119ms
+  - 🇫🇷 法国 01 | 2.7MB/s | 121ms
+  - 🇯🇵 日本 01 | 2.6MB/s | 130ms
+  - 🇯🇵 日本 02 | 2.6MB/s | 130ms
+  - 🇳🇱 荷兰 04 | 2.5MB/s | 126ms
+  - 🇯🇵 日本 03 | 2.5MB/s | 126ms
+  - 🇯🇵 日本 04 | 2.5MB/s | 126ms
+  - 🇯🇵 日本 05 | 2.3MB/s | 126ms
+  - 🇯🇵 日本 06 | 1.9MB/s | 168ms
+  - 🇭🇰 香港 01 | 1.8MB/s | 180ms
 - name: 🛡️ 故障转移
   type: fallback
   url: https://www.gstatic.com/generate_204
   interval: 300
+  proxies: *id001
+- name: 🇭🇰 香港节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇭🇰 香港 01 | 1.8MB/s | 180ms
+- name: 🇯🇵 日本节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇯🇵 日本 01 | 2.6MB/s | 130ms
+  - 🇯🇵 日本 02 | 2.6MB/s | 130ms
+  - 🇯🇵 日本 03 | 2.5MB/s | 126ms
+  - 🇯🇵 日本 04 | 2.5MB/s | 126ms
+  - 🇯🇵 日本 05 | 2.3MB/s | 126ms
+  - 🇯🇵 日本 06 | 1.9MB/s | 168ms
+- name: 🇺🇸 美国节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇺🇸 美国 01 | 28.7MB/s | 12ms
+  - 🇺🇸 美国 02 | 24.2MB/s | 10ms
+  - 🇺🇸 美国 03 | 24.1MB/s | 11ms
+  - 🇺🇸 美国 04 | 23.3MB/s | 12ms
+  - 🇺🇸 美国 05 | 23.1MB/s | 12ms
+  - 🇺🇸 美国 06 | 21.8MB/s | 12ms
+  - 🇺🇸 美国 07 | 19.9MB/s | 10ms
+  - 🇺🇸 美国 08 | 18.9MB/s | 12ms
+- name: 🇨🇦 加拿大节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇨🇦 加拿大 01 | 7.6MB/s | 42ms
+  - 🇨🇦 加拿大 02 | 7.6MB/s | 43ms
+  - 🇨🇦 加拿大 03 | 7.5MB/s | 43ms
+  - 🇨🇦 加拿大 04 | 7.4MB/s | 44ms
+  - 🇨🇦 加拿大 05 | 7.2MB/s | 44ms
+  - 🇨🇦 加拿大 06 | 7.2MB/s | 44ms
+  - 🇨🇦 加拿大 07 | 6.7MB/s | 45ms
+- name: 🇬🇧 英国节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇬🇧 英国 01 | 2.8MB/s | 117ms
+- name: 🇩🇪 德国节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇩🇪 德国 01 | 2.8MB/s | 118ms
+  - 🇩🇪 德国 02 | 2.8MB/s | 118ms
+  - 🇩🇪 德国 03 | 2.8MB/s | 118ms
+  - 🇩🇪 德国 04 | 2.8MB/s | 120ms
+  - 🇩🇪 德国 05 | 2.8MB/s | 124ms
+  - 🇩🇪 德国 06 | 2.8MB/s | 123ms
+  - 🇩🇪 德国 07 | 2.7MB/s | 121ms
+  - 🇩🇪 德国 08 | 2.7MB/s | 124ms
+- name: 🇫🇷 法国节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇫🇷 法国 01 | 2.7MB/s | 121ms
+- name: 🇳🇱 荷兰节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 🇳🇱 荷兰 01 | 2.8MB/s | 120ms
+  - 🇳🇱 荷兰 02 | 2.8MB/s | 120ms
+  - 🇳🇱 荷兰 03 | 2.7MB/s | 119ms
+  - 🇳🇱 荷兰 04 | 2.5MB/s | 126ms
+- name: 🎯 手动切换
+  type: select
   proxies: *id001
 - name: 🐟 漏网之鱼
   type: select
