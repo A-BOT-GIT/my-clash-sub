@@ -310,6 +310,44 @@ def sanitize_proxy(raw_proxy: dict[str, Any]) -> dict[str, Any] | None:
     return cleaned
 
 
+CDN_FRIENDLY_PORTS = {80, 443, 8080, 8443, 8880, 2052, 2053, 2082, 2083, 2086, 2087, 2095, 2096}
+
+
+def cn_resilience_score(proxy: dict[str, Any]) -> int:
+    """Estimate mainland-China anti-censorship survivability (4=best, 1=most easily blocked)."""
+    ptype = str(proxy.get("type", "")).lower()
+    net = str(proxy.get("network", "")).lower()
+    tls = bool(proxy.get("tls"))
+    port = int(proxy.get("port", 0) or 0)
+
+    if ptype in {"hysteria2", "hysteria", "tuic"}:
+        return 4
+    if ptype == "vless" and isinstance(proxy.get("reality-opts"), dict) and proxy["reality-opts"].get("public-key"):
+        return 4
+    if ptype in {"vmess", "vless", "trojan"} and net in {"ws", "grpc", "h2", "httpupgrade"}:
+        if tls or port in CDN_FRIENDLY_PORTS:
+            return 3
+    if ptype == "vmess":
+        return 3 if tls else 2
+    if ptype == "trojan":
+        return 2
+    # Bare Shadowsocks / SSR / direct-IP VLESS without Reality or WS+TLS
+    return 1
+
+
+def proxy_subnet_key(proxy: dict[str, Any]) -> str:
+    """Group nodes by /24 IPv4 block (or hostname) to prevent one blocked IP block from filling a country."""
+    host = str(proxy.get("server", "")).strip().strip("[]").lower()
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.version == 4:
+            parts = host.split(".")
+            return ".".join(parts[:3])  # /24 subnet
+        return ":".join(ip.exploded.split(":")[:3])  # /48 IPv6
+    except ValueError:
+        return host
+
+
 def proxy_fingerprint(proxy: dict[str, Any]) -> tuple[Any, ...]:
     ptype = proxy.get("type", "")
     server = str(proxy.get("server", "")).lower()
@@ -787,22 +825,36 @@ def collect_all_proxies(urls: list[str], max_candidates: int) -> list[dict[str, 
                         seen_fp.add(fp)
                         all_proxies.append(p)
 
-    # Balance across protocols before capping
+    # Sort by CN anti-censorship survivability & cap per-/24 subnet (max 3) before Stage 1
     by_proto: dict[str, list[dict[str, Any]]] = {}
     for p in all_proxies:
         by_proto.setdefault(p.get("type", "other"), []).append(p)
+    for lst in by_proto.values():
+        lst.sort(key=cn_resilience_score, reverse=True)
+
     ordered = sorted(by_proto.keys(), key=lambda t: PROTOCOL_PRIORITY.get(t, 9))
     balanced: list[dict[str, Any]] = []
+    subnet_counts: dict[str, int] = {}
+    overflow: list[dict[str, Any]] = []
     max_p = max((len(by_proto[t]) for t in ordered), default=0)
     for idx in range(max_p):
         for t in ordered:
             if idx < len(by_proto[t]):
-                balanced.append(by_proto[t][idx])
-    all_proxies = balanced
+                cand = by_proto[t][idx]
+                skey = proxy_subnet_key(cand)
+                if subnet_counts.get(skey, 0) < 3:
+                    balanced.append(cand)
+                    subnet_counts[skey] = subnet_counts.get(skey, 0) + 1
+                else:
+                    overflow.append(cand)
 
-    print(f"[解析去重] 共收集到 {len(all_proxies)} 个去重候选节点")
+    # Sort Tier 1/2 (Hysteria2, VLESS-Reality, WS+TLS/CDN) ahead of bare SS while keeping diversity
+    balanced.sort(key=lambda p: (cn_resilience_score(p) >= 3, cn_resilience_score(p)), reverse=True)
+    all_proxies = balanced + overflow
+
+    print(f"[解析去重] 共收集到 {len(all_proxies)} 个去重候选节点（已按抗封锁协议加权并做 /24 IP段分散）")
     if len(all_proxies) > max_candidates:
-        print(f"[解析去重] 按协议均衡截取前 {max_candidates} 个节点参与测速")
+        print(f"[解析去重] 优先选取前 {max_candidates} 个高抗封锁、分散 IP 段的节点参与测速")
         all_proxies = all_proxies[:max_candidates]
     return all_proxies
 
@@ -1013,12 +1065,20 @@ def run_mihomo_benchmark(
             if not delay_map:
                 return [], stats
 
-            # Sort alive nodes by lowest delay, then interleave by guessed country
-            # so Asian/European/American nodes all get speed-tested (avoiding US-only runner bias)
+            # Group alive nodes by guessed country; inside each country prefer high CN-resilience
+            # protocols (Hysteria2 / VLESS-Reality / WS+TLS) and diverse /24 subnets first!
             proxy_by_name = {p["name"]: p for p in valid_proxies}
-            alive_sorted = sorted(delay_map.items(), key=lambda x: x[1])
+            alive_sorted = sorted(
+                delay_map.items(),
+                key=lambda x: (-cn_resilience_score(proxy_by_name[x[0]]), x[1]),
+            )
             by_cc: dict[str, list[tuple[str, int]]] = {}
+            stage2_subnet_seen: dict[str, int] = {}
             for internal_name, delay_ms in alive_sorted:
+                skey = proxy_subnet_key(proxy_by_name[internal_name])
+                if stage2_subnet_seen.get(skey, 0) >= 2:
+                    continue
+                stage2_subnet_seen[skey] = stage2_subnet_seen.get(skey, 0) + 1
                 cc_guess = guess_country_from_name(orig_names.get(internal_name, ""))
                 by_cc.setdefault(cc_guess, []).append((internal_name, delay_ms))
 
@@ -1034,7 +1094,7 @@ def run_mihomo_benchmark(
                         balanced_candidates.append(by_cc[ck][idx])
 
             to_speedtest = balanced_candidates[:speedtest_candidates]
-            print(f"[阶段 2/2] 正在对跨地区均匀挑选的前 {len(to_speedtest)} 个存活节点进行真实下载测速...")
+            print(f"[阶段 2/2] 正在对跨地区、分散 IP 段、高抗封锁协议优先的前 {len(to_speedtest)} 个存活节点测速...")
 
             tested_results: list[dict[str, Any]] = []
             fast_count = 0
@@ -1083,8 +1143,14 @@ def run_mihomo_benchmark(
                         "country": guess_country_from_name(orig_names.get(internal_name, "")),
                     })
 
-            # Rank by speed (primary) and low delay (secondary)
-            tested_results.sort(key=lambda r: (r["speed"] >= min_speed_mbps, r["speed"], -r["delay"]), reverse=True)
+            # Rank combining CN anti-censorship protocol resilience + real speed + low delay
+            tested_results.sort(
+                key=lambda r: (
+                    r["speed"] >= min_speed_mbps,
+                    cn_resilience_score(r["proxy"]) * 10.0 + min(r["speed"], 25.0) - (r["delay"] / 250.0),
+                ),
+                reverse=True,
+            )
             return tested_results, stats
         finally:
             proc.terminate()
@@ -1099,23 +1165,33 @@ def run_mihomo_benchmark(
 def build_clash_verge_config(
     ranked_nodes: list[dict[str, Any]],
     max_output: int,
-    max_per_country: int = 8,
+    max_per_country: int = 10,
+    max_per_subnet: int = 2,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    # Balance final output so no single country hogs all slots
+    # Balance final output across both countries AND /24 IP subnets so no single blocked IP block dominates
     selected: list[dict[str, Any]] = []
     overflow: list[dict[str, Any]] = []
     cc_picked: dict[str, int] = {}
+    subnet_picked: dict[str, int] = {}
     for entry in ranked_nodes:
         cc = entry.get("country") or "UN"
-        if cc_picked.get(cc, 0) < max_per_country:
+        skey = proxy_subnet_key(entry["proxy"])
+        if cc_picked.get(cc, 0) < max_per_country and subnet_picked.get(skey, 0) < max_per_subnet:
             selected.append(entry)
             cc_picked[cc] = cc_picked.get(cc, 0) + 1
+            subnet_picked[skey] = subnet_picked.get(skey, 0) + 1
             if len(selected) >= max_output:
                 break
         else:
             overflow.append(entry)
     if len(selected) < max_output:
-        selected.extend(overflow[: max_output - len(selected)])
+        for entry in overflow:
+            cc = entry.get("country") or "UN"
+            if cc_picked.get(cc, 0) < max_per_country:
+                selected.append(entry)
+                cc_picked[cc] = cc_picked.get(cc, 0) + 1
+                if len(selected) >= max_output:
+                    break
 
     final_proxies: list[dict[str, Any]] = []
     summary_rows: list[dict[str, Any]] = []
@@ -1344,13 +1420,13 @@ def main() -> int:
     parser.add_argument("--output", default="dist/clash.yaml", help="Output Clash YAML path")
     parser.add_argument("--status", default="dist/status.md", help="Output Markdown status report path")
     parser.add_argument("--no-discover", action="store_true", help="Disable automatic GitHub repo discovery")
-    parser.add_argument("--max-candidates", type=int, default=500, help="Max deduplicated proxies to test")
+    parser.add_argument("--max-candidates", type=int, default=700, help="Max deduplicated proxies to test")
     parser.add_argument("--delay-timeout", type=int, default=3500, help="HTTP delay test timeout (ms)")
     parser.add_argument("--max-delay", type=int, default=1500, help="Max acceptable delay (ms)")
-    parser.add_argument("--speedtest-limit", type=int, default=70, help="Max alive nodes to speed test")
+    parser.add_argument("--speedtest-limit", type=int, default=95, help="Max alive nodes to speed test")
     parser.add_argument("--min-speed", type=float, default=0.5, help="Minimum download speed (MB/s)")
-    parser.add_argument("--target-fast", type=int, default=45, help="Stop speed test early after N fast (>=2MB/s) nodes")
-    parser.add_argument("--max-output", type=int, default=36, help="Maximum nodes to include in final YAML")
+    parser.add_argument("--target-fast", type=int, default=65, help="Stop speed test early after N fast (>=2MB/s) nodes")
+    parser.add_argument("--max-output", type=int, default=55, help="Maximum nodes to include in final YAML")
     args = parser.parse_args()
 
     urls = load_custom_sources(Path(args.sources))
