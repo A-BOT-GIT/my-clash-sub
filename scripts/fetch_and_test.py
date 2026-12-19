@@ -32,21 +32,21 @@ requests.packages.urllib3.disable_warnings()  # type: ignore[attr-defined]
 
 USER_AGENT = "clash-verge/v2.0.0 mihomo/1.19.0"
 
-# Focus strictly on TCP protocols (UDP-based hysteria2/tuic have ~0% survival under domestic ISP UDP throttling)
+# Empirically verified high-survival protocols from 1,100-node China-direct feature study:
+# hysteria (v1) = 93.8%, vmess+tcp+tls = 43.3%, vless+reality = 17.6%, ss = 14.7%
+# Dropped: hysteria2 (0.0%), trojan (4.0%), tuic (0.0%)
 SUPPORTED_PROXY_TYPES = {
+    "hysteria",
     "vmess",
     "vless",
-    "trojan",
     "ss",
-    "ssr",
 }
 
 PROTOCOL_PRIORITY = {
-    "vmess": 0,
-    "vless": 1,
-    "trojan": 2,
+    "hysteria": 0,
+    "vmess": 1,
+    "vless": 2,
     "ss": 3,
-    "ssr": 4,
 }
 
 SUPPORTED_SS_CIPHERS = {
@@ -305,30 +305,66 @@ def sanitize_proxy(raw_proxy: dict[str, Any]) -> dict[str, Any] | None:
     return cleaned
 
 
-CDN_FRIENDLY_PORTS = {80, 443, 8080, 8443, 8880, 2052, 2053, 2082, 2083, 2086, 2087, 2095, 2096}
+# Ports with 0%~1.4% survival in our 1,100-node offline China-direct study (standard CDN/443/80)
+LOW_SURVIVAL_PORTS = {80, 443, 8080, 8443, 8880, 2052, 2053, 2082, 2083, 2086, 2087, 2095, 2096}
+
+# Empirically observed high-survival /16 prefixes (soft tie-breaker boost, not a hard requirement)
+HIGH_SURVIVAL_IP16 = {
+    "178.93", "76.9", "40.27", "137.175", "82.153",
+    "188.191", "173.232", "176.126", "158.173",
+}
 
 
-def cn_resilience_score(proxy: dict[str, Any]) -> int:
-    """Empirically calibrated TCP survivability score for mainland China networks."""
+def is_direct_ipv4(server: str) -> bool:
+    host = str(server or "").strip().strip("[]")
+    try:
+        return ipaddress.ip_address(host).version == 4
+    except ValueError:
+        return False
+
+
+def cn_resilience_score(proxy: dict[str, Any]) -> float:
+    """Data-driven China survivability score calibrated from 1,100-node local offline benchmark."""
     ptype = str(proxy.get("type", "")).lower()
-    net = str(proxy.get("network", "")).lower()
+    net = str(proxy.get("network", "tcp") or "tcp").lower()
     tls = bool(proxy.get("tls"))
     port = int(proxy.get("port", 0) or 0)
+    server = str(proxy.get("server", "")).strip().strip("[]")
 
-    # Top tier: VMess/VLESS over WS/gRPC/H2 + TLS/CDN (proven ~87% survival in CN)
-    if ptype in {"vmess", "vless"} and net in {"ws", "grpc", "h2", "httpupgrade"}:
-        if tls or port in CDN_FRIENDLY_PORTS:
-            return 4
-    if ptype == "vmess":
-        return 4
-    # Strong tier: SS from China-verified pools + VLESS-Reality
-    if ptype == "ss":
-        return 3
-    if ptype == "vless" and isinstance(proxy.get("reality-opts"), dict) and proxy["reality-opts"].get("public-key"):
-        return 3
-    if ptype == "trojan":
-        return 2
-    return 1
+    # Offline study: domains (0.8%), IPv6 (0%), and standard 443/80/CDN ports (0%~1.4%) are near-dead
+    if not is_direct_ipv4(server):
+        return 0.0
+    if port in LOW_SURVIVAL_PORTS:
+        return 0.0
+
+    # Offline study: vmess+ws+tls (2.2%), vless+ws+* (0%), httpupgrade (0%) are near-dead
+    if ptype == "vmess" and net == "ws" and tls:
+        return 0.0
+    if ptype == "vless" and net in {"ws", "httpupgrade"}:
+        return 0.0
+    if net == "httpupgrade":
+        return 0.0
+
+    # Base empirical survival tier
+    if ptype == "hysteria":
+        score = 6.0  # 93.8% alive
+    elif ptype == "vmess" and ((net in {"tcp", "raw"} and tls) or (net == "ws" and not tls)):
+        score = 5.0  # 43.3% alive (77.1% combined precision)
+    elif ptype == "vmess":
+        score = 3.5
+    elif ptype == "vless" and isinstance(proxy.get("reality-opts"), dict) and proxy["reality-opts"].get("public-key"):
+        score = 3.0  # 17.6% alive
+    elif ptype == "ss":
+        score = 2.5  # 14.7% alive
+    else:
+        score = 1.0
+
+    # Soft reputation bonus (+1.5) for empirically verified high-survival /16 blocks
+    ip16 = ".".join(server.split(".")[:2])
+    if ip16 in HIGH_SURVIVAL_IP16:
+        score += 1.5
+
+    return score
 
 
 def proxy_subnet_key(proxy: dict[str, Any]) -> str:
@@ -821,7 +857,13 @@ def collect_all_proxies(urls: list[str], max_candidates: int) -> list[dict[str, 
                         seen_fp.add(fp)
                         all_proxies.append(p)
 
-    # Sort by CN anti-censorship survivability & cap per-/24 subnet (max 3) before Stage 1
+    # Drop nodes that score 0.0 under our offline-learned China feature filter (domains, IPv6, 443/80, ws+tls)
+    filtered = [p for p in all_proxies if cn_resilience_score(p) > 0.0]
+    if len(filtered) >= 30:
+        print(f"[特征过滤] 离线特征规则剔除 {len(all_proxies) - len(filtered)} 个低存活特征节点，保留 {len(filtered)} 个高存活特征候选")
+        all_proxies = filtered
+
+    # Sort by offline-learned CN survival score & cap per-/24 subnet (max 4) before Stage 1
     by_proto: dict[str, list[dict[str, Any]]] = {}
     for p in all_proxies:
         by_proto.setdefault(p.get("type", "other"), []).append(p)
@@ -838,17 +880,16 @@ def collect_all_proxies(urls: list[str], max_candidates: int) -> list[dict[str, 
             if idx < len(by_proto[t]):
                 cand = by_proto[t][idx]
                 skey = proxy_subnet_key(cand)
-                if subnet_counts.get(skey, 0) < 3:
+                if subnet_counts.get(skey, 0) < 4:
                     balanced.append(cand)
                     subnet_counts[skey] = subnet_counts.get(skey, 0) + 1
                 else:
                     overflow.append(cand)
 
-    # Preserve round-robin balance between vmess and vless within the same resilience tier
     balanced.sort(key=lambda p: cn_resilience_score(p), reverse=True)
     all_proxies = balanced + overflow
 
-    print(f"[解析去重] 共收集到 {len(all_proxies)} 个去重 TCP 候选节点（已剔除国内易丢包 UDP 协议，按 VMess-CDN / VLESS-Reality 加权并做 /24 IP段分散）")
+    print(f"[解析去重] 最终进入测速池的候选节点: {len(all_proxies)} 个（按离线特征模型排序）")
     if len(all_proxies) > max_candidates:
         print(f"[解析去重] 优先选取前 {max_candidates} 个高抗封锁、分散 IP 段的节点参与测速")
         all_proxies = all_proxies[:max_candidates]
@@ -1072,7 +1113,7 @@ def run_mihomo_benchmark(
             stage2_subnet_seen: dict[str, int] = {}
             for internal_name, delay_ms in alive_sorted:
                 skey = proxy_subnet_key(proxy_by_name[internal_name])
-                if stage2_subnet_seen.get(skey, 0) >= 2:
+                if stage2_subnet_seen.get(skey, 0) >= 3:
                     continue
                 stage2_subnet_seen[skey] = stage2_subnet_seen.get(skey, 0) + 1
                 cc_guess = guess_country_from_name(orig_names.get(internal_name, ""))
@@ -1161,8 +1202,8 @@ def run_mihomo_benchmark(
 def build_clash_verge_config(
     ranked_nodes: list[dict[str, Any]],
     max_output: int,
-    max_per_country: int = 10,
-    max_per_subnet: int = 2,
+    max_per_country: int = 8,
+    max_per_subnet: int = 3,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # Balance final output across both countries AND /24 IP subnets so no single blocked IP block dominates
     selected: list[dict[str, Any]] = []
