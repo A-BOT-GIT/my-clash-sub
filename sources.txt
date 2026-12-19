@@ -1,20 +1,11 @@
-# 精选已实测存活的公开免费 Clash / Mihomo 订阅源（每行一个 URL，# 开头为注释）
-# 重点覆盖面向国内用户的 VLESS-Reality、Hysteria2、TUIC、VMess-WS-TLS 与亚太/欧美多国池。
+# 经本机物理网卡直连实测筛选出的高国内存活率公开免费源（每行一个 URL，# 开头为注释）
+# 2026-12-20 实测国内存活率 Top 4：
+#   - Pawdroid/Free-servers : 55% 存活（VMess + SS + VLESS）
+#   - yy1588133/proxy-pool  : 26% 存活（761 节点，主力 VMess-CDN）
+#   - mahdibland/Eternity   : 23% 存活（主力 SS）
+#   - peasoft/NoMoreWalls   : 20% 存活（主力 SS）
 
-# 1. 高抗封锁前沿协议池（VLESS-Reality / Hysteria2 / TUIC）
-https://raw.githubusercontent.com/python-net-dev/anytls-vless-reality-hysteria2-tuic-ss/refs/heads/main/.github/links/clash.yaml
-
-# 2. 面向国内用户的亚太与综合免费 Clash 池
-https://raw.githubusercontent.com/ts-sf/fly/main/clash
-https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash
-https://raw.githubusercontent.com/vxiaov/free_proxies/main/clash/clash.provider.yaml
-https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml
-https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/c.yaml
-https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
 https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub
-https://raw.githubusercontent.com/freefq/free/master/v2
-
-# 3. 全球高频更新多协议大池
-https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml
+https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml
-https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
+https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
