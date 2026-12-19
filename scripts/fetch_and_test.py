@@ -145,6 +145,14 @@ COUNTRY_ZH_NAMES = {
 }
 
 
+COUNTRY_DISPLAY_ORDER = [
+    "HK", "TW", "JP", "SG", "KR",
+    "US", "CA",
+    "GB", "DE", "FR", "NL", "CH", "SE", "FI", "IT", "ES", "PL",
+    "AU", "IN", "TR", "RU", "BR", "VN", "TH", "MY", "ID", "PH", "AE",
+]
+
+
 def country_to_zh(code: str) -> str:
     return COUNTRY_ZH_NAMES.get((code or "").strip().upper(), (code or "未知").strip().upper())
 
@@ -1005,13 +1013,28 @@ def run_mihomo_benchmark(
             if not delay_map:
                 return [], stats
 
-            # Sort alive nodes by lowest delay
+            # Sort alive nodes by lowest delay, then interleave by guessed country
+            # so Asian/European/American nodes all get speed-tested (avoiding US-only runner bias)
             proxy_by_name = {p["name"]: p for p in valid_proxies}
             alive_sorted = sorted(delay_map.items(), key=lambda x: x[1])
+            by_cc: dict[str, list[tuple[str, int]]] = {}
+            for internal_name, delay_ms in alive_sorted:
+                cc_guess = guess_country_from_name(orig_names.get(internal_name, ""))
+                by_cc.setdefault(cc_guess, []).append((internal_name, delay_ms))
 
-            # Stage 2: Real download speed test + exit GeoIP on top lowest-latency nodes
-            to_speedtest = alive_sorted[:speedtest_candidates]
-            print(f"[阶段 2/2] 正在对延迟最低的前 {len(to_speedtest)} 个节点进行真实下载测速...")
+            cc_keys = sorted(
+                by_cc.keys(),
+                key=lambda c: (COUNTRY_DISPLAY_ORDER.index(c) if c in COUNTRY_DISPLAY_ORDER else 999, c),
+            )
+            balanced_candidates: list[tuple[str, int]] = []
+            max_bucket = max((len(v) for v in by_cc.values()), default=0)
+            for idx in range(max_bucket):
+                for ck in cc_keys:
+                    if idx < len(by_cc[ck]):
+                        balanced_candidates.append(by_cc[ck][idx])
+
+            to_speedtest = balanced_candidates[:speedtest_candidates]
+            print(f"[阶段 2/2] 正在对跨地区均匀挑选的前 {len(to_speedtest)} 个存活节点进行真实下载测速...")
 
             tested_results: list[dict[str, Any]] = []
             fast_count = 0
@@ -1073,10 +1096,30 @@ def run_mihomo_benchmark(
 
 # ------------------------- Final Clash Verge YAML Output -------------------------
 
-def build_clash_verge_config(ranked_nodes: list[dict[str, Any]], max_output: int) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    selected = ranked_nodes[:max_output]
+def build_clash_verge_config(
+    ranked_nodes: list[dict[str, Any]],
+    max_output: int,
+    max_per_country: int = 8,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    # Balance final output so no single country hogs all slots
+    selected: list[dict[str, Any]] = []
+    overflow: list[dict[str, Any]] = []
+    cc_picked: dict[str, int] = {}
+    for entry in ranked_nodes:
+        cc = entry.get("country") or "UN"
+        if cc_picked.get(cc, 0) < max_per_country:
+            selected.append(entry)
+            cc_picked[cc] = cc_picked.get(cc, 0) + 1
+            if len(selected) >= max_output:
+                break
+        else:
+            overflow.append(entry)
+    if len(selected) < max_output:
+        selected.extend(overflow[: max_output - len(selected)])
+
     final_proxies: list[dict[str, Any]] = []
     summary_rows: list[dict[str, Any]] = []
+    nodes_by_country: dict[str, list[str]] = {}
 
     country_counters: dict[str, int] = {}
     for entry in selected:
@@ -1096,6 +1139,7 @@ def build_clash_verge_config(ranked_nodes: list[dict[str, Any]], max_output: int
         proxy = copy.deepcopy(entry["proxy"])
         proxy["name"] = nice_name
         final_proxies.append(proxy)
+        nodes_by_country.setdefault(cc, []).append(nice_name)
         summary_rows.append({
             "name": nice_name,
             "type": proxy.get("type", ""),
@@ -1105,6 +1149,77 @@ def build_clash_verge_config(ranked_nodes: list[dict[str, Any]], max_output: int
         })
 
     node_names = [p["name"] for p in final_proxies]
+
+    # Build per-country auto-fastest (url-test) proxy groups in a clean display order
+    ordered_ccs = sorted(
+        nodes_by_country.keys(),
+        key=lambda c: (COUNTRY_DISPLAY_ORDER.index(c) if c in COUNTRY_DISPLAY_ORDER else 999, c),
+    )
+    country_group_names: list[str] = []
+    country_groups: list[dict[str, Any]] = []
+    other_nodes: list[str] = []
+
+    for cc in ordered_ccs:
+        members = nodes_by_country[cc]
+        if cc == "UN":
+            other_nodes.extend(members)
+            continue
+        gname = f"{country_to_flag(cc)} {country_to_zh(cc)}节点"
+        country_group_names.append(gname)
+        country_groups.append({
+            "name": gname,
+            "type": "url-test",
+            "url": "https://www.gstatic.com/generate_204",
+            "interval": 300,
+            "tolerance": 50,
+            "proxies": members,
+        })
+
+    if other_nodes:
+        gname = "🌐 其他地区"
+        country_group_names.append(gname)
+        country_groups.append({
+            "name": gname,
+            "type": "url-test",
+            "url": "https://www.gstatic.com/generate_204",
+            "interval": 300,
+            "tolerance": 50,
+            "proxies": other_nodes,
+        })
+
+    proxy_groups: list[dict[str, Any]] = [
+        {
+            "name": "🚀 节点选择",
+            "type": "select",
+            "proxies": ["⚡ 自动选择", "🛡️ 故障转移"] + country_group_names + ["🎯 手动切换", "DIRECT"],
+        },
+        {
+            "name": "⚡ 自动选择",
+            "type": "url-test",
+            "url": "https://www.gstatic.com/generate_204",
+            "interval": 300,
+            "tolerance": 50,
+            "proxies": node_names if node_names else ["DIRECT"],
+        },
+        {
+            "name": "🛡️ 故障转移",
+            "type": "fallback",
+            "url": "https://www.gstatic.com/generate_204",
+            "interval": 300,
+            "proxies": node_names if node_names else ["DIRECT"],
+        },
+    ] + country_groups + [
+        {
+            "name": "🎯 手动切换",
+            "type": "select",
+            "proxies": node_names if node_names else ["DIRECT"],
+        },
+        {
+            "name": "🐟 漏网之鱼",
+            "type": "select",
+            "proxies": ["🚀 节点选择", "DIRECT"],
+        },
+    ]
 
     config: dict[str, Any] = {
         "mixed-port": 7897,
@@ -1146,33 +1261,7 @@ def build_clash_verge_config(ranked_nodes: list[dict[str, Any]], max_output: int
             },
         },
         "proxies": final_proxies,
-        "proxy-groups": [
-            {
-                "name": "🚀 节点选择",
-                "type": "select",
-                "proxies": ["⚡ 自动选择", "🛡️ 故障转移", "DIRECT"] + node_names,
-            },
-            {
-                "name": "⚡ 自动选择",
-                "type": "url-test",
-                "url": "https://www.gstatic.com/generate_204",
-                "interval": 300,
-                "tolerance": 50,
-                "proxies": node_names if node_names else ["DIRECT"],
-            },
-            {
-                "name": "🛡️ 故障转移",
-                "type": "fallback",
-                "url": "https://www.gstatic.com/generate_204",
-                "interval": 300,
-                "proxies": node_names if node_names else ["DIRECT"],
-            },
-            {
-                "name": "🐟 漏网之鱼",
-                "type": "select",
-                "proxies": ["🚀 节点选择", "DIRECT"],
-            },
-        ],
+        "proxy-groups": proxy_groups,
         "rules": [
             # Local & Private networks direct
             "GEOIP,PRIVATE,DIRECT,no-resolve",
@@ -1258,10 +1347,10 @@ def main() -> int:
     parser.add_argument("--max-candidates", type=int, default=500, help="Max deduplicated proxies to test")
     parser.add_argument("--delay-timeout", type=int, default=3500, help="HTTP delay test timeout (ms)")
     parser.add_argument("--max-delay", type=int, default=1500, help="Max acceptable delay (ms)")
-    parser.add_argument("--speedtest-limit", type=int, default=50, help="Max alive nodes to speed test")
+    parser.add_argument("--speedtest-limit", type=int, default=70, help="Max alive nodes to speed test")
     parser.add_argument("--min-speed", type=float, default=0.5, help="Minimum download speed (MB/s)")
-    parser.add_argument("--target-fast", type=int, default=30, help="Stop speed test early after N fast (>=2MB/s) nodes")
-    parser.add_argument("--max-output", type=int, default=30, help="Maximum nodes to include in final YAML")
+    parser.add_argument("--target-fast", type=int, default=45, help="Stop speed test early after N fast (>=2MB/s) nodes")
+    parser.add_argument("--max-output", type=int, default=36, help="Maximum nodes to include in final YAML")
     args = parser.parse_args()
 
     urls = load_custom_sources(Path(args.sources))
