@@ -1,0 +1,14 @@
+# 精选长期活跃的公开免费 Clash / Mihomo 订阅源（每行一个 URL，# 开头为注释）
+# 脚本会自动合并去重，并通过物理网卡直连（绕过 TUN）做真延迟 + 真下载测速。
+
+https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml
+https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/c.yaml
+https://github.com/Au1rxx/free-vpn-subscriptions/releases/latest/download/clash.yaml
+https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml
+https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
+https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub
+https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/v2
+https://raw.githubusercontent.com/mfuu/v2ray/master/clash.yaml
+https://raw.githubusercontent.com/freefq/free/master/v2
+https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml
+https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
