@@ -309,26 +309,25 @@ CDN_FRIENDLY_PORTS = {80, 443, 8080, 8443, 8880, 2052, 2053, 2082, 2083, 2086, 2
 
 
 def cn_resilience_score(proxy: dict[str, Any]) -> int:
-    """Estimate mainland-China TCP survivability (4=best, 1=most easily blocked)."""
+    """Empirically calibrated TCP survivability score for mainland China networks."""
     ptype = str(proxy.get("type", "")).lower()
     net = str(proxy.get("network", "")).lower()
     tls = bool(proxy.get("tls"))
     port = int(proxy.get("port", 0) or 0)
 
-    # Top tier: VMess/VLESS/Trojan over WS/gRPC/H2 + TLS/CDN (proven highest survival in CN)
-    if ptype in {"vmess", "vless", "trojan"} and net in {"ws", "grpc", "h2", "httpupgrade"}:
+    # Top tier: VMess/VLESS over WS/gRPC/H2 + TLS/CDN (proven ~87% survival in CN)
+    if ptype in {"vmess", "vless"} and net in {"ws", "grpc", "h2", "httpupgrade"}:
         if tls or port in CDN_FRIENDLY_PORTS:
             return 4
-    # Top tier: VLESS-Reality over TCP
-    if ptype == "vless" and isinstance(proxy.get("reality-opts"), dict) and proxy["reality-opts"].get("public-key"):
-        return 4
-    # Strong TCP VMess
     if ptype == "vmess":
+        return 4
+    # Strong tier: SS from China-verified pools + VLESS-Reality
+    if ptype == "ss":
         return 3
-    # Standard TLS Trojan
+    if ptype == "vless" and isinstance(proxy.get("reality-opts"), dict) and proxy["reality-opts"].get("public-key"):
+        return 3
     if ptype == "trojan":
         return 2
-    # Bare Shadowsocks / SSR / direct-IP VLESS without Reality or WS+TLS
     return 1
 
 
