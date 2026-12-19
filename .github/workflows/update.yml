@@ -1,0 +1,141 @@
+name: Update Free Clash Verge Subscription
+
+on:
+  schedule:
+    # 每 3 小时自动抓取、测速并更新一次订阅
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      max_output:
+        description: '最终保留节点数量（默认 30）'
+        required: false
+        default: '30'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clash-auto-sub-update
+  cancel-in-progress: true
+
+jobs:
+  update-sub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Download official Mihomo core
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - << 'EOF'
+          import gzip
+          import os
+          import shutil
+          import requests
+
+          headers = {"Accept": "application/vnd.github+json"}
+          token = os.environ.get("GITHUB_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          r = requests.get("https://api.github.com/repos/MetaCubeX/mihomo/releases/latest", headers=headers, timeout=20)
+          r.raise_for_status()
+          assets = r.json().get("assets", [])
+
+          def pick_asset(assets_list):
+              # Prefer linux-amd64-compatible or standard linux-amd64 .gz build
+              for kw in ("mihomo-linux-amd64-compatible-v", "mihomo-linux-amd64-v"):
+                  for a in assets_list:
+                      name = a.get("name", "")
+                      if name.startswith(kw) and name.endswith(".gz") and "go1" not in name and "cgo" not in name:
+                          return a
+              for a in assets_list:
+                  name = a.get("name", "")
+                  if "linux-amd64" in name and name.endswith(".gz"):
+                      return a
+              raise RuntimeError("Could not find a linux-amd64 mihomo release asset")
+
+          asset = pick_asset(assets)
+          print(f"Downloading {asset['name']} ...")
+          dl = requests.get(asset["browser_download_url"], stream=True, timeout=60)
+          dl.raise_for_status()
+          with open("mihomo.gz", "wb") as f:
+              for chunk in dl.iter_content(chunk_size=131072):
+                  f.write(chunk)
+
+          with gzip.open("mihomo.gz", "rb") as f_in, open("mihomo", "wb") as f_out:
+              shutil.copyfileobj(f_in, f_out)
+          os.chmod("mihomo", 0o755)
+          os.remove("mihomo.gz")
+          EOF
+          ./mihomo -v
+
+      - name: Fetch, validate, speed-test, and generate Clash Verge YAML
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAX_OUTPUT: ${{ github.event.inputs.max_output || '30' }}
+        run: |
+          python scripts/fetch_and_test.py \
+            --mihomo ./mihomo \
+            --sources sources.txt \
+            --output dist/clash.yaml \
+            --status dist/status.md \
+            --max-output "${MAX_OUTPUT}"
+
+      - name: Commit updated subscription to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/clash.yaml dist/status.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update clash subscription ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
+
+      - name: Sync to Secret Gist (Optional)
+        env:
+          GIST_ID: ${{ secrets.GIST_ID }}
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+        run: |
+          python - << 'EOF'
+          import os
+          import sys
+          from pathlib import Path
+          import requests
+
+          gist_id = os.environ.get("GIST_ID", "").strip()
+          token = os.environ.get("GIST_TOKEN", "").strip()
+          if not gist_id or not token:
+              print("GIST_ID or GIST_TOKEN not set; skipping Secret Gist sync.")
+              sys.exit(0)
+
+          content = Path("dist/clash.yaml").read_text(encoding="utf-8")
+
+          resp = requests.patch(
+              f"https://api.github.com/gists/{gist_id}",
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+              },
+              json={"files": {"clash.yaml": {"content": content}}},
+              timeout=20,
+          )
+          resp.raise_for_status()
+          print("Successfully synced dist/clash.yaml to Secret Gist.")
+          EOF
