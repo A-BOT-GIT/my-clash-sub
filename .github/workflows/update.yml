@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       max_output:
-        description: '最终保留节点数量（默认 36）'
+        description: '最终保留节点数量（默认 55）'
         required: false
-        default: '36'
+        default: '55'
 
 permissions:
   contents: write
@@ -87,7 +87,7 @@ jobs:
       - name: 自动抓取、真测速并生成 Clash Verge 订阅
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MAX_OUTPUT: ${{ github.event.inputs.max_output || '36' }}
+          MAX_OUTPUT: ${{ github.event.inputs.max_output || '55' }}
         run: |
           python scripts/fetch_and_test.py \
             --mihomo ./mihomo \
