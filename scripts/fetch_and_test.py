@@ -32,26 +32,21 @@ requests.packages.urllib3.disable_warnings()  # type: ignore[attr-defined]
 
 USER_AGENT = "clash-verge/v2.0.0 mihomo/1.19.0"
 
+# Focus strictly on TCP protocols (UDP-based hysteria2/tuic have ~0% survival under domestic ISP UDP throttling)
 SUPPORTED_PROXY_TYPES = {
-    "ss",
-    "ssr",
     "vmess",
     "vless",
     "trojan",
-    "hysteria2",
-    "hysteria",
-    "tuic",
+    "ss",
+    "ssr",
 }
 
 PROTOCOL_PRIORITY = {
-    "vless": 0,
-    "hysteria2": 1,
-    "tuic": 2,
-    "trojan": 3,
-    "vmess": 4,
-    "ss": 5,
-    "hysteria": 6,
-    "ssr": 7,
+    "vmess": 0,
+    "vless": 1,
+    "trojan": 2,
+    "ss": 3,
+    "ssr": 4,
 }
 
 SUPPORTED_SS_CIPHERS = {
@@ -314,21 +309,23 @@ CDN_FRIENDLY_PORTS = {80, 443, 8080, 8443, 8880, 2052, 2053, 2082, 2083, 2086, 2
 
 
 def cn_resilience_score(proxy: dict[str, Any]) -> int:
-    """Estimate mainland-China anti-censorship survivability (4=best, 1=most easily blocked)."""
+    """Estimate mainland-China TCP survivability (4=best, 1=most easily blocked)."""
     ptype = str(proxy.get("type", "")).lower()
     net = str(proxy.get("network", "")).lower()
     tls = bool(proxy.get("tls"))
     port = int(proxy.get("port", 0) or 0)
 
-    if ptype in {"hysteria2", "hysteria", "tuic"}:
-        return 4
-    if ptype == "vless" and isinstance(proxy.get("reality-opts"), dict) and proxy["reality-opts"].get("public-key"):
-        return 4
+    # Top tier: VMess/VLESS/Trojan over WS/gRPC/H2 + TLS/CDN (proven highest survival in CN)
     if ptype in {"vmess", "vless", "trojan"} and net in {"ws", "grpc", "h2", "httpupgrade"}:
         if tls or port in CDN_FRIENDLY_PORTS:
-            return 3
+            return 4
+    # Top tier: VLESS-Reality over TCP
+    if ptype == "vless" and isinstance(proxy.get("reality-opts"), dict) and proxy["reality-opts"].get("public-key"):
+        return 4
+    # Strong TCP VMess
     if ptype == "vmess":
-        return 3 if tls else 2
+        return 3
+    # Standard TLS Trojan
     if ptype == "trojan":
         return 2
     # Bare Shadowsocks / SSR / direct-IP VLESS without Reality or WS+TLS
@@ -848,11 +845,11 @@ def collect_all_proxies(urls: list[str], max_candidates: int) -> list[dict[str, 
                 else:
                     overflow.append(cand)
 
-    # Sort Tier 1/2 (Hysteria2, VLESS-Reality, WS+TLS/CDN) ahead of bare SS while keeping diversity
-    balanced.sort(key=lambda p: (cn_resilience_score(p) >= 3, cn_resilience_score(p)), reverse=True)
+    # Preserve round-robin balance between vmess and vless within the same resilience tier
+    balanced.sort(key=lambda p: cn_resilience_score(p), reverse=True)
     all_proxies = balanced + overflow
 
-    print(f"[解析去重] 共收集到 {len(all_proxies)} 个去重候选节点（已按抗封锁协议加权并做 /24 IP段分散）")
+    print(f"[解析去重] 共收集到 {len(all_proxies)} 个去重 TCP 候选节点（已剔除国内易丢包 UDP 协议，按 VMess-CDN / VLESS-Reality 加权并做 /24 IP段分散）")
     if len(all_proxies) > max_candidates:
         print(f"[解析去重] 优先选取前 {max_candidates} 个高抗封锁、分散 IP 段的节点参与测速")
         all_proxies = all_proxies[:max_candidates]
