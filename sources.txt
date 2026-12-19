@@ -1,11 +1,12 @@
-# 经本机物理网卡直连实测筛选出的高国内存活率公开免费源（每行一个 URL，# 开头为注释）
-# 2026-12-20 实测国内存活率 Top 4：
-#   - Pawdroid/Free-servers : 55% 存活（VMess + SS + VLESS）
-#   - yy1588133/proxy-pool  : 26% 存活（761 节点，主力 VMess-CDN）
-#   - mahdibland/Eternity   : 23% 存活（主力 SS）
-#   - peasoft/NoMoreWalls   : 20% 存活（主力 SS）
+# 经 1,100 节点本机物理网卡直连离线特征实验筛选出的 Top 5 高存活公开源：
+#   - Pawdroid/Free-servers : 70.6% 存活
+#   - free18/v2ray          : 43.6% 存活（主力 vmess+tcp+tls / hysteria v1）
+#   - peasoft/NoMoreWalls   : 30.8% 存活
+#   - yy1588133/proxy-pool  : 19.5% 存活
+#   - mahdibland/Eternity   : 12.4% 存活
 
 https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub
+https://raw.githubusercontent.com/free18/v2ray/refs/heads/main/c.yaml
+https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
 https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.yml
-https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
