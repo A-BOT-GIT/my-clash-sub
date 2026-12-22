@@ -33,31 +33,9 @@ dns:
 proxies:
 - alterId: 0
   cipher: auto
-  name: 🇨🇦 加拿大 01 | 26.6MB/s | 14ms
+  name: 🇺🇸 美国 01 | 18.7MB/s | 15ms
   port: 1270
-  server: 178.93.212.8
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: 🇨🇦 加拿大 02 | 18.5MB/s | 13ms
-  network: tcp
-  port: 1270
-  server: 178.93.212.143
-  servername: xmfhlpy.com
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  udp: true
-- alterId: 0
-  cipher: auto
-  name: 🇺🇸 美国 01 | 13.4MB/s | 41ms
-  port: 11371
-  server: 76.9.109.51
+  server: 173.232.182.71
   servername: xmfhlpy.com
   tls: true
   type: vmess
@@ -66,7 +44,7 @@ proxies:
   x-toolall-mihomo: true
 - alterId: 0
   cipher: auto
-  name: 🇺🇸 美国 02 | 13.1MB/s | 23ms
+  name: 🇺🇸 美国 02 | 17.0MB/s | 16ms
   port: 11371
   server: 173.232.182.114
   servername: xmfhlpy.com
@@ -77,22 +55,83 @@ proxies:
   udp: true
 - alterId: 0
   cipher: auto
-  name: 🇨🇦 加拿大 03 | 12.6MB/s | 14ms
-  network: tcp
-  port: 11371
-  server: 178.93.212.96
+  name: 🇺🇸 美国 03 | 16.9MB/s | 16ms
+  port: 1270
+  server: 173.232.182.89
   servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸 美国 04 | 12.3MB/s | 41ms
+  port: 1270
+  server: 76.9.109.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  name: 🇺🇸 美国 05 | 2.0MB/s | 65ms
+  port: 25672
+  server: 137.175.82.41
+  skip-cert-verify: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
+  udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  name: 🇺🇸 美国 06 | 1.6MB/s | 49ms
+  port: 20022
+  protocol: udp
+  server: 137.175.82.44
+  skip-cert-verify: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
+  udp: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  name: 🇺🇸 美国 07 | 1.7MB/s | 70ms
+  port: 20022
+  server: 137.175.82.41
+  skip-cert-verify: true
+  type: hysteria
+  up: '11'
+  x-toolall-mihomo: true
+  udp: true
+- alterId: 0
+  cipher: auto
+  name: 🇨🇦 加拿大 01 | 11.3MB/s | 23ms
+  network: tcp
+  port: 1270
+  server: 178.93.212.8
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
 - alterId: 0
   cipher: auto
   country: 🇺🇸US
   delay: 1017
   h2-opts: {}
   http-opts: {}
-  name: 🇺🇸 美国 03 | 12.7MB/s | 41ms
+  name: 🇺🇸 美国 08 | 11.1MB/s | 42ms
   network: tcp
   port: 11371
   server: 76.9.109.15
@@ -104,73 +143,28 @@ proxies:
   udp: true
 - alterId: 0
   cipher: auto
-  name: 🇺🇸 美国 04 | 12.0MB/s | 24ms
-  network: tcp
-  packet-encoding: xudp
+  name: 🇨🇦 加拿大 02 | 9.9MB/s | 25ms
   port: 1270
-  server: 173.232.182.44
+  server: 178.93.212.8
   servername: xmfhlpy.com
-  skip-cert-verify: false
-  sub_tag: C001-260618
   tls: true
   type: vmess
-  udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  x-toolall-mihomo: true
-  xudp: true
+  udp: true
 - alterId: 0
   cipher: auto
-  name: 🇺🇸 美国 05 | 11.7MB/s | 25ms
+  name: 🇨🇦 加拿大 03 | 8.7MB/s | 21ms
   port: 1270
-  server: 173.232.182.170
+  server: 178.93.212.143
   servername: xmfhlpy.com
   skip-cert-verify: true
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  name: 🇺🇸 美国 06 | 1.5MB/s | 115ms
-  port: 25671
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-  udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 🇺🇸 美国 07 | 1.3MB/s | 116ms
-  port: 25673
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-  x-toolall-mihomo: true
-  udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  name: 🇺🇸 美国 08 | 1.0MB/s | 117ms
-  port: 25672
-  server: 137.175.82.41
-  skip-cert-verify: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-  udp: true
 - alterId: 0
   cipher: auto
-  name: 🇩🇪 德国 01 | 3.0MB/s | 106ms
+  name: 🇩🇪 德国 01 | 2.9MB/s | 118ms
   port: 1270
   server: 158.173.197.8
   servername: xmfhlpy.com
@@ -181,7 +175,7 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇩🇪 德国 02 | 2.9MB/s | 112ms
+  name: 🇩🇪 德国 02 | 2.8MB/s | 115ms
   port: 1270
   server: 82.153.62.162
   servername: xmfhlpy.com
@@ -192,7 +186,7 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇧🇪 BE 01 | 3.0MB/s | 146ms
+  name: 🇧🇪 BE 01 | 1.6MB/s | 120ms
   port: 1270
   server: 188.191.111.58
   servername: xmfhlpy.com
@@ -203,7 +197,7 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇸🇬 新加坡 01 | 1.6MB/s | 204ms
+  name: 🇸🇬 新加坡 01 | 1.7MB/s | 197ms
   port: 1270
   server: 158.173.142.8
   servername: xmfhlpy.com
@@ -213,18 +207,7 @@ proxies:
   udp: true
 - alterId: 0
   cipher: auto
-  name: 🇸🇬 新加坡 02 | 1.6MB/s | 205ms
-  port: 1270
-  server: 158.173.142.208
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: 🇸🇬 新加坡 03 | 1.6MB/s | 208ms
+  name: 🇸🇬 新加坡 02 | 1.7MB/s | 197ms
   network: tcp
   port: 1270
   server: 158.173.142.208
@@ -233,49 +216,20 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   udp: true
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  down: '20'
-  name: 🇫🇷 法国 01 | 1.3MB/s | 105ms
-  port: 55668
-  server: 195.154.44.227
-  skip-cert-verify: true
-  type: hysteria
-  up: '20'
-  x-toolall-mihomo: true
-  udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  name: 🇫🇷 法国 02 | 1.3MB/s | 117ms
-  port: 24667
-  server: 62.210.124.132
-  skip-cert-verify: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-  udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  name: 🇫🇷 法国 03 | 1.3MB/s | 111ms
-  password: dongtaiwang.com
-  port: 36699
-  server: 163.172.117.163
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  tls: true
-  type: hysteria
-  up: '11'
-  x-toolall-mihomo: true
-  udp: true
 - alterId: 0
   cipher: auto
-  name: 🇲🇽 墨西哥 01 | 7.1MB/s | 45ms
+  name: 🇸🇬 新加坡 03 | 1.7MB/s | 196ms
+  port: 1270
+  server: 158.173.142.208
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇲🇽 墨西哥 01 | 6.8MB/s | 47ms
   port: 11371
   server: 151.242.20.24
   servername: xmfhlpy.com
@@ -286,7 +240,18 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇬🇧 英国 01 | 3.5MB/s | 100ms
+  name: 🇫🇷 法国 01 | 3.1MB/s | 106ms
+  port: 1270
+  server: 178.92.58.8
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇬🇧 英国 01 | 3.0MB/s | 115ms
   port: 11371
   server: 87.82.61.87
   servername: xmfhlpy.com
@@ -297,7 +262,7 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇩🇪 德国 03 | 3.1MB/s | 101ms
+  name: 🇩🇪 德国 03 | 3.0MB/s | 113ms
   port: 1270
   server: 151.242.31.143
   servername: xmfhlpy.com
@@ -308,39 +273,7 @@ proxies:
   udp: true
 - alterId: 0
   cipher: auto
-  name: 🇩🇪 德国 04 | 3.1MB/s | 105ms
-  port: 11371
-  server: 64.204.147.249
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  udp: true
-- alterId: 0
-  cipher: auto
-  name: 🇩🇪 德国 05 | 3.1MB/s | 102ms
-  port: 1270
-  server: 151.242.31.98
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  udp: true
-- name: 🇳🇱 荷兰 01 | 2.8MB/s | 102ms
-  type: vmess
-  server: 188.221.171.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-  udp: true
-- alterId: 0
-  cipher: auto
-  name: 🇩🇪 德国 06 | 1.7MB/s | 110ms
+  name: 🇩🇪 德国 04 | 2.8MB/s | 123ms
   network: tcp
   port: 1270
   server: 64.204.147.197
@@ -353,7 +286,18 @@ proxies:
   xudp: true
 - alterId: 0
   cipher: auto
-  name: 🇸🇬 新加坡 04 | 1.6MB/s | 196ms
+  name: 🇩🇪 德国 05 | 2.7MB/s | 125ms
+  port: 11371
+  server: 64.204.147.249
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  udp: true
+- alterId: 0
+  cipher: auto
+  name: 🇸🇬 新加坡 04 | 1.7MB/s | 195ms
   port: 11371
   server: 155.117.141.6
   servername: xmfhlpy.com
@@ -364,7 +308,7 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇸🇬 新加坡 05 | 1.6MB/s | 196ms
+  name: 🇸🇬 新加坡 05 | 1.6MB/s | 198ms
   network: tcp
   port: 11371
   server: 155.117.141.6
@@ -373,60 +317,70 @@ proxies:
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   udp: true
-- alterId: 0
-  cipher: auto
-  name: 🇩🇪 德国 07 | 0.9MB/s | 106ms
-  port: 11371
-  server: 64.204.147.42
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 🇨🇦 加拿大 04 | 5.4MB/s | 57ms
+  server: 158.173.16.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - cipher: aes-256-gcm
-  name: 🇬🇧 英国 02 | 3.7MB/s | 92ms
+  name: 🇬🇧 英国 02 | 3.4MB/s | 106ms
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
   server: 158.173.134.9
   type: ss
   udp: true
-- name: 🇩🇪 德国 08 | 3.1MB/s | 109ms
+- name: 🇩🇪 德国 06 | 2.9MB/s | 115ms
+  server: 82.153.62.108
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 瑞士 01 | 2.8MB/s | 127ms
+  server: 82.153.233.63
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇩🇪 德国 07 | 2.7MB/s | 118ms
   server: 158.173.140.209
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇭 瑞士 01 | 3.1MB/s | 112ms
-  server: 82.153.233.36
+- name: 🇩🇪 德国 08 | 2.7MB/s | 115ms
+  server: 82.153.62.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇭 瑞士 02 | 3.1MB/s | 111ms
-  server: 82.153.233.27
+- name: 🇨🇭 瑞士 02 | 2.6MB/s | 119ms
+  server: 82.153.233.54
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- cipher: aes-256-gcm
-  name: 🇦🇺 澳大利亚 01 | 1.9MB/s | 184ms
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
+- name: 🇦🇺 澳大利亚 01 | 1.9MB/s | 172ms
   server: 158.173.18.209
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: 🇦🇺 澳大利亚 02 | 1.8MB/s | 183ms
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 158.173.18.9
   type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇳🇱 荷兰 02 | 3.0MB/s | 103ms
+- name: 🇦🇺 澳大利亚 02 | 1.8MB/s | 173ms
+  server: 158.173.18.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇳🇱 荷兰 01 | 2.7MB/s | 112ms
   server: 217.217.212.7
   port: 52014
   type: vless
@@ -440,25 +394,39 @@ proxies:
   client-fingerprint: random
   network: tcp
   udp: true
-- cipher: aes-256-gcm
-  name: 🇬🇧 英国 03 | 3.8MB/s | 98ms
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
+- name: 🇬🇧 英国 03 | 3.3MB/s | 115ms
   server: 185.176.206.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: 🇬🇧 英国 04 | 3.2MB/s | 106ms
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.114.120.191
+  type: ss
+  udp: true
+- name: 🇫🇷 法国 02 | 3.1MB/s | 107ms
+  server: 178.92.58.36
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- cipher: aes-256-gcm
+  name: 🇫🇷 法国 03 | 3.1MB/s | 117ms
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.27
   type: ss
   udp: true
 - cipher: aes-256-gcm
-  name: 🇬🇧 英国 04 | 3.7MB/s | 94ms
+  name: 🇬🇧 英国 05 | 3.1MB/s | 118ms
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
-  server: 172.99.190.13
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: 🇬🇧 英国 05 | 3.4MB/s | 102ms
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.7.16.30
+  server: 38.114.120.221
   type: ss
   udp: true
 proxy-groups:
@@ -486,46 +454,46 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies: &id001
-  - 🇨🇦 加拿大 01 | 26.6MB/s | 14ms
-  - 🇨🇦 加拿大 02 | 18.5MB/s | 13ms
-  - 🇺🇸 美国 01 | 13.4MB/s | 41ms
-  - 🇺🇸 美国 02 | 13.1MB/s | 23ms
-  - 🇨🇦 加拿大 03 | 12.6MB/s | 14ms
-  - 🇺🇸 美国 03 | 12.7MB/s | 41ms
-  - 🇺🇸 美国 04 | 12.0MB/s | 24ms
-  - 🇺🇸 美国 05 | 11.7MB/s | 25ms
-  - 🇺🇸 美国 06 | 1.5MB/s | 115ms
-  - 🇺🇸 美国 07 | 1.3MB/s | 116ms
-  - 🇺🇸 美国 08 | 1.0MB/s | 117ms
-  - 🇩🇪 德国 01 | 3.0MB/s | 106ms
-  - 🇩🇪 德国 02 | 2.9MB/s | 112ms
-  - 🇧🇪 BE 01 | 3.0MB/s | 146ms
-  - 🇸🇬 新加坡 01 | 1.6MB/s | 204ms
-  - 🇸🇬 新加坡 02 | 1.6MB/s | 205ms
-  - 🇸🇬 新加坡 03 | 1.6MB/s | 208ms
-  - 🇫🇷 法国 01 | 1.3MB/s | 105ms
-  - 🇫🇷 法国 02 | 1.3MB/s | 117ms
-  - 🇫🇷 法国 03 | 1.3MB/s | 111ms
-  - 🇲🇽 墨西哥 01 | 7.1MB/s | 45ms
-  - 🇬🇧 英国 01 | 3.5MB/s | 100ms
-  - 🇩🇪 德国 03 | 3.1MB/s | 101ms
-  - 🇩🇪 德国 04 | 3.1MB/s | 105ms
-  - 🇩🇪 德国 05 | 3.1MB/s | 102ms
-  - 🇳🇱 荷兰 01 | 2.8MB/s | 102ms
-  - 🇩🇪 德国 06 | 1.7MB/s | 110ms
-  - 🇸🇬 新加坡 04 | 1.6MB/s | 196ms
-  - 🇸🇬 新加坡 05 | 1.6MB/s | 196ms
-  - 🇩🇪 德国 07 | 0.9MB/s | 106ms
-  - 🇬🇧 英国 02 | 3.7MB/s | 92ms
-  - 🇩🇪 德国 08 | 3.1MB/s | 109ms
-  - 🇨🇭 瑞士 01 | 3.1MB/s | 112ms
-  - 🇨🇭 瑞士 02 | 3.1MB/s | 111ms
-  - 🇦🇺 澳大利亚 01 | 1.9MB/s | 184ms
-  - 🇦🇺 澳大利亚 02 | 1.8MB/s | 183ms
-  - 🇳🇱 荷兰 02 | 3.0MB/s | 103ms
-  - 🇬🇧 英国 03 | 3.8MB/s | 98ms
-  - 🇬🇧 英国 04 | 3.7MB/s | 94ms
-  - 🇬🇧 英国 05 | 3.4MB/s | 102ms
+  - 🇺🇸 美国 01 | 18.7MB/s | 15ms
+  - 🇺🇸 美国 02 | 17.0MB/s | 16ms
+  - 🇺🇸 美国 03 | 16.9MB/s | 16ms
+  - 🇺🇸 美国 04 | 12.3MB/s | 41ms
+  - 🇺🇸 美国 05 | 2.0MB/s | 65ms
+  - 🇺🇸 美国 06 | 1.6MB/s | 49ms
+  - 🇺🇸 美国 07 | 1.7MB/s | 70ms
+  - 🇨🇦 加拿大 01 | 11.3MB/s | 23ms
+  - 🇺🇸 美国 08 | 11.1MB/s | 42ms
+  - 🇨🇦 加拿大 02 | 9.9MB/s | 25ms
+  - 🇨🇦 加拿大 03 | 8.7MB/s | 21ms
+  - 🇩🇪 德国 01 | 2.9MB/s | 118ms
+  - 🇩🇪 德国 02 | 2.8MB/s | 115ms
+  - 🇧🇪 BE 01 | 1.6MB/s | 120ms
+  - 🇸🇬 新加坡 01 | 1.7MB/s | 197ms
+  - 🇸🇬 新加坡 02 | 1.7MB/s | 197ms
+  - 🇸🇬 新加坡 03 | 1.7MB/s | 196ms
+  - 🇲🇽 墨西哥 01 | 6.8MB/s | 47ms
+  - 🇫🇷 法国 01 | 3.1MB/s | 106ms
+  - 🇬🇧 英国 01 | 3.0MB/s | 115ms
+  - 🇩🇪 德国 03 | 3.0MB/s | 113ms
+  - 🇩🇪 德国 04 | 2.8MB/s | 123ms
+  - 🇩🇪 德国 05 | 2.7MB/s | 125ms
+  - 🇸🇬 新加坡 04 | 1.7MB/s | 195ms
+  - 🇸🇬 新加坡 05 | 1.6MB/s | 198ms
+  - 🇨🇦 加拿大 04 | 5.4MB/s | 57ms
+  - 🇬🇧 英国 02 | 3.4MB/s | 106ms
+  - 🇩🇪 德国 06 | 2.9MB/s | 115ms
+  - 🇨🇭 瑞士 01 | 2.8MB/s | 127ms
+  - 🇩🇪 德国 07 | 2.7MB/s | 118ms
+  - 🇩🇪 德国 08 | 2.7MB/s | 115ms
+  - 🇨🇭 瑞士 02 | 2.6MB/s | 119ms
+  - 🇦🇺 澳大利亚 01 | 1.9MB/s | 172ms
+  - 🇦🇺 澳大利亚 02 | 1.8MB/s | 173ms
+  - 🇳🇱 荷兰 01 | 2.7MB/s | 112ms
+  - 🇬🇧 英国 03 | 3.3MB/s | 115ms
+  - 🇬🇧 英国 04 | 3.2MB/s | 106ms
+  - 🇫🇷 法国 02 | 3.1MB/s | 107ms
+  - 🇫🇷 法国 03 | 3.1MB/s | 117ms
+  - 🇬🇧 英国 05 | 3.1MB/s | 118ms
 - name: 🛡️ 故障转移
   type: fallback
   url: https://www.gstatic.com/generate_204
@@ -537,106 +505,106 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - 🇸🇬 新加坡 01 | 1.6MB/s | 204ms
-  - 🇸🇬 新加坡 02 | 1.6MB/s | 205ms
-  - 🇸🇬 新加坡 03 | 1.6MB/s | 208ms
-  - 🇸🇬 新加坡 04 | 1.6MB/s | 196ms
-  - 🇸🇬 新加坡 05 | 1.6MB/s | 196ms
+  - 🇸🇬 新加坡 01 | 1.7MB/s | 197ms
+  - 🇸🇬 新加坡 02 | 1.7MB/s | 197ms
+  - 🇸🇬 新加坡 03 | 1.7MB/s | 196ms
+  - 🇸🇬 新加坡 04 | 1.7MB/s | 195ms
+  - 🇸🇬 新加坡 05 | 1.6MB/s | 198ms
 - name: 🇺🇸 美国节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇺🇸 美国 01 | 13.4MB/s | 41ms
-  - 🇺🇸 美国 02 | 13.1MB/s | 23ms
-  - 🇺🇸 美国 03 | 12.7MB/s | 41ms
-  - 🇺🇸 美国 04 | 12.0MB/s | 24ms
-  - 🇺🇸 美国 05 | 11.7MB/s | 25ms
-  - 🇺🇸 美国 06 | 1.5MB/s | 115ms
-  - 🇺🇸 美国 07 | 1.3MB/s | 116ms
-  - 🇺🇸 美国 08 | 1.0MB/s | 117ms
+  - 🇺🇸 美国 01 | 18.7MB/s | 15ms
+  - 🇺🇸 美国 02 | 17.0MB/s | 16ms
+  - 🇺🇸 美国 03 | 16.9MB/s | 16ms
+  - 🇺🇸 美国 04 | 12.3MB/s | 41ms
+  - 🇺🇸 美国 05 | 2.0MB/s | 65ms
+  - 🇺🇸 美国 06 | 1.6MB/s | 49ms
+  - 🇺🇸 美国 07 | 1.7MB/s | 70ms
+  - 🇺🇸 美国 08 | 11.1MB/s | 42ms
 - name: 🇨🇦 加拿大节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇨🇦 加拿大 01 | 26.6MB/s | 14ms
-  - 🇨🇦 加拿大 02 | 18.5MB/s | 13ms
-  - 🇨🇦 加拿大 03 | 12.6MB/s | 14ms
+  - 🇨🇦 加拿大 01 | 11.3MB/s | 23ms
+  - 🇨🇦 加拿大 02 | 9.9MB/s | 25ms
+  - 🇨🇦 加拿大 03 | 8.7MB/s | 21ms
+  - 🇨🇦 加拿大 04 | 5.4MB/s | 57ms
 - name: 🇬🇧 英国节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇬🇧 英国 01 | 3.5MB/s | 100ms
-  - 🇬🇧 英国 02 | 3.7MB/s | 92ms
-  - 🇬🇧 英国 03 | 3.8MB/s | 98ms
-  - 🇬🇧 英国 04 | 3.7MB/s | 94ms
-  - 🇬🇧 英国 05 | 3.4MB/s | 102ms
+  - 🇬🇧 英国 01 | 3.0MB/s | 115ms
+  - 🇬🇧 英国 02 | 3.4MB/s | 106ms
+  - 🇬🇧 英国 03 | 3.3MB/s | 115ms
+  - 🇬🇧 英国 04 | 3.2MB/s | 106ms
+  - 🇬🇧 英国 05 | 3.1MB/s | 118ms
 - name: 🇩🇪 德国节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇩🇪 德国 01 | 3.0MB/s | 106ms
-  - 🇩🇪 德国 02 | 2.9MB/s | 112ms
-  - 🇩🇪 德国 03 | 3.1MB/s | 101ms
-  - 🇩🇪 德国 04 | 3.1MB/s | 105ms
-  - 🇩🇪 德国 05 | 3.1MB/s | 102ms
-  - 🇩🇪 德国 06 | 1.7MB/s | 110ms
-  - 🇩🇪 德国 07 | 0.9MB/s | 106ms
-  - 🇩🇪 德国 08 | 3.1MB/s | 109ms
+  - 🇩🇪 德国 01 | 2.9MB/s | 118ms
+  - 🇩🇪 德国 02 | 2.8MB/s | 115ms
+  - 🇩🇪 德国 03 | 3.0MB/s | 113ms
+  - 🇩🇪 德国 04 | 2.8MB/s | 123ms
+  - 🇩🇪 德国 05 | 2.7MB/s | 125ms
+  - 🇩🇪 德国 06 | 2.9MB/s | 115ms
+  - 🇩🇪 德国 07 | 2.7MB/s | 118ms
+  - 🇩🇪 德国 08 | 2.7MB/s | 115ms
 - name: 🇫🇷 法国节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇫🇷 法国 01 | 1.3MB/s | 105ms
-  - 🇫🇷 法国 02 | 1.3MB/s | 117ms
-  - 🇫🇷 法国 03 | 1.3MB/s | 111ms
+  - 🇫🇷 法国 01 | 3.1MB/s | 106ms
+  - 🇫🇷 法国 02 | 3.1MB/s | 107ms
+  - 🇫🇷 法国 03 | 3.1MB/s | 117ms
 - name: 🇳🇱 荷兰节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇳🇱 荷兰 01 | 2.8MB/s | 102ms
-  - 🇳🇱 荷兰 02 | 3.0MB/s | 103ms
+  - 🇳🇱 荷兰 01 | 2.7MB/s | 112ms
 - name: 🇨🇭 瑞士节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇨🇭 瑞士 01 | 3.1MB/s | 112ms
-  - 🇨🇭 瑞士 02 | 3.1MB/s | 111ms
+  - 🇨🇭 瑞士 01 | 2.8MB/s | 127ms
+  - 🇨🇭 瑞士 02 | 2.6MB/s | 119ms
 - name: 🇦🇺 澳大利亚节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇦🇺 澳大利亚 01 | 1.9MB/s | 184ms
-  - 🇦🇺 澳大利亚 02 | 1.8MB/s | 183ms
+  - 🇦🇺 澳大利亚 01 | 1.9MB/s | 172ms
+  - 🇦🇺 澳大利亚 02 | 1.8MB/s | 173ms
 - name: 🇧🇪 BE节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇧🇪 BE 01 | 3.0MB/s | 146ms
+  - 🇧🇪 BE 01 | 1.6MB/s | 120ms
 - name: 🇲🇽 墨西哥节点
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇲🇽 墨西哥 01 | 7.1MB/s | 45ms
+  - 🇲🇽 墨西哥 01 | 6.8MB/s | 47ms
 - name: 🎯 手动切换
   type: select
   proxies: *id001
